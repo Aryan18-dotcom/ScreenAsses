@@ -123,6 +123,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/title"
         android:largeHeap="true"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         tools:ignore="GoogleAppIndexingWarning">
 
