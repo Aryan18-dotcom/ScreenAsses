@@ -2,7 +2,7 @@ name: Build Debug APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, screenasses-development]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -45,6 +45,16 @@ jobs:
 
       - name: Build debug APK
         run: ./gradlew :app:assembleGithubDebug --no-daemon --stacktrace
+
+      - name: Create complete source ZIP
+        run: git archive --format=zip --output=screenasses-development-source.zip HEAD
+
+      - name: Upload complete source ZIP
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenasses-development-source
+          path: screenasses-development-source.zip
+          if-no-files-found: error
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
